@@ -1,0 +1,71 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "access": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid && !newData.exists()",
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "accounts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid && auth.token.email_verified === true && root.child('access').child($uid).val() === true",
+        ".write": "auth != null && auth.uid === $uid && !newData.exists() && (auth.token.email_verified === true || !data.exists())",
+        "profiles": {
+          ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && root.child('access').child($uid).val() === true",
+          "nickname": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+          },
+          "$other": {
+            ".validate": false
+          },
+          ".validate": "newData.hasChildren(['nickname'])"
+        },
+        "activity_logs": {
+          "$key": {
+            ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && root.child('access').child($uid).val() === true",
+            ".validate": "newData.hasChildren(['id','day','kind','seconds','at']) && ((newData.child('kind').val() === 'game' && newData.hasChild('game') && $key === newData.child('id').val() && $key.matches(/^([a-f0-9-]{36}|legacy-[0-9]+)$/)) || (newData.child('kind').val() !== 'game' && !newData.hasChild('game') && newData.child('id').val() === newData.child('day').val() + '.' + newData.child('kind').val() && $key === newData.child('day').val() + '~' + newData.child('kind').val()))",
+            "id": {
+              ".validate": "newData.isString()"
+            },
+            "day": {
+              ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/)"
+            },
+            "kind": {
+              ".validate": "newData.val() === 'mood' || newData.val() === 'exercise' || newData.val() === 'game' || newData.val() === 'calm' || newData.val() === 'memory'"
+            },
+            "game": {
+              ".validate": "newData.val() === 'pairs' || newData.val() === 'order' || newData.val() === 'odd' || newData.val() === 'vintage' || newData.val() === 'market' || newData.val() === 'recall' || newData.val() === 'flowers'"
+            },
+            "seconds": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "favorites": {
+          "$item": {
+            ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && root.child('access').child($uid).val() === true",
+            ".validate": "newData.val() === true && ($item === 'stream' || $item === 'breath' || $item === 'depression' || $item === 'company' || $item === 'melody' || $item === 'rain' || $item === 'gratitude' || $item === 'chair' || $item === 'chair-film' || $item === 'hands' || $item === 'stretch' || $item === 'walk' || $item === 'sleep' || $item === 'routine' || $item === 'alley' || $item === 'noodles' || $item === 'kitchen' || $item === 'holiday' || $item === 'radio')"
+          }
+        },
+        "user_preferences": {
+          ".write": "auth != null && auth.uid === $uid && auth.token.email_verified === true && root.child('access').child($uid).val() === true",
+          "fontSize": {
+            ".validate": "newData.val() === 0 || newData.val() === 1 || newData.val() === 2"
+          },
+          "$other": {
+            ".validate": false
+          },
+          ".validate": "newData.hasChildren(['fontSize'])"
+        }
+      }
+    }
+  }
+}

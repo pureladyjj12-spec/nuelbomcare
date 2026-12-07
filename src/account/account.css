@@ -1,0 +1,40 @@
+.account section,
+.account form {
+  margin: 1rem 0;
+}
+.account fieldset {
+  border: 1px solid #acbdb3;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  min-width: 0;
+}
+.account input:not([type="checkbox"]),
+.account select {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 0.4rem;
+  border: 1px solid #82998b;
+  border-radius: 0.35rem;
+}
+.account label {
+  display: block;
+  margin: 0.6rem 0;
+}
+.account button {
+  font: inherit;
+  border: 1px solid #8fa599;
+  border-radius: 0.4rem;
+  padding: 0.4rem 0.65rem;
+  margin: 0.18rem;
+}
+.account button[aria-pressed="true"] {
+  background: #285e49;
+  color: white;
+}
+.account button:disabled {
+  opacity: 0.65;
+}
+.account p {
+  overflow-wrap: anywhere;
+}

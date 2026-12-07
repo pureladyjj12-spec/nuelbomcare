@@ -1,0 +1,214 @@
+.lib {
+  max-width: 1140px;
+  margin: 4px auto 32px;
+}
+.libHead {
+  padding: clamp(22px, 4vw, 42px);
+  border-radius: 20px;
+  color: white;
+  background: #365a48;
+}
+.libHead.day {
+  background: #625339;
+}
+.libHead.memory {
+  background: #5c4b44;
+}
+.libHead h1 {
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
+  margin: 0;
+  letter-spacing: -0.05em;
+}
+.libHead p {
+  margin: 7px 0 0;
+}
+.libNote {
+  padding: 20px;
+  border-radius: 14px;
+  background: #edf1e8;
+  margin: 20px 0;
+}
+.libNote h3 {
+  margin-top: 0;
+}
+.libNote a {
+  text-decoration: underline;
+}
+.libFilters {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 14px;
+  margin: 22px 0 12px;
+}
+.libFilters label {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.libFilters input,
+.libFilters select {
+  display: block;
+  margin-top: 4px;
+  width: 100%;
+  border: 1px solid #879b8b;
+  border-radius: 10px;
+  background: white;
+  font: inherit;
+  color: inherit;
+  min-height: 56px;
+  padding: 9px 12px;
+}
+.libTabs {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.lib button,
+.libDetail button {
+  min-height: 56px;
+  padding: 8px 14px;
+}
+.lib button[aria-pressed="true"] {
+  background: #3d614a;
+  color: white;
+}
+.libGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 17px;
+}
+.libGrid article {
+  background: #fffefa;
+  border: 1px solid #c6d1c4;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.libGrid article > a {
+  display: block;
+  flex: 1;
+}
+.libGrid article > a > div {
+  padding: 14px 16px 0;
+}
+.libGrid a:hover h2 {
+  text-decoration: underline;
+}
+.libGrid h2 {
+  font-size: 1.18rem;
+}
+.libGrid small {
+  color: #4e6556;
+}
+.libGrid img,
+.libArt {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+}
+.libArt {
+  display: grid;
+  place-items: center;
+  background: #e3ebdf;
+  color: #45664c;
+}
+.libArt.day {
+  color: #745734;
+  background: #f1e6ce;
+}
+.libGrid article > button,
+.libDetail .libTabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.libGrid article > button {
+  align-self: flex-start;
+  margin: 12px 16px 14px;
+  font-size: 0.85rem;
+}
+.libDetail video,
+.libDetail audio,
+.libPhoto {
+  width: 100%;
+  display: block;
+}
+.libPhoto,
+.libDetail video {
+  border-radius: 14px;
+  margin: 16px 0;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+}
+.libDetail video:fullscreen {
+  object-fit: contain;
+  border-radius: 0;
+  margin: 0;
+  background: black;
+}
+.libDetail .libNote p {
+  overflow-wrap: anywhere;
+}
+.libDetail textarea {
+  font: inherit;
+}
+.lib :focus-visible,
+.libDetail :focus-visible {
+  outline: 3px solid #2163a3;
+  outline-offset: 2px;
+}
+@media (max-width: 780px) {
+  .libFilters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .libFilters label:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 495px) {
+  .libFilters {
+    grid-template-columns: 1fr;
+  }
+  .libTabs button {
+    flex: 1 1 auto;
+  }
+  .libGrid img,
+  .libArt {
+    height: 155px;
+  }
+}
+
+.libHead {
+  background-size: cover;
+  background-position: center;
+}
+.libHead.mind {
+  background-image:
+    linear-gradient(90deg, #284638 12%, #284638f2 39%, #28463830),
+    url("/library/scene-5.webp");
+}
+.libHead.memory {
+  background-image:
+    linear-gradient(90deg, #433931 12%, #433931ed 39%, #43393130),
+    url("/library/scene-0.webp");
+}
+.libHead.day {
+  background-image:
+    linear-gradient(90deg, #4e4730 12%, #4e4730ed 39%, #4e473030),
+    url("/garden.webp");
+}
+.libHead p {
+  max-width: 60%;
+}
+@media (max-width: 650px) {
+  .libHead p {
+    max-width: 100%;
+  }
+  .libHead {
+    background-blend-mode: multiply;
+  }
+}

@@ -1,0 +1,180 @@
+.checkup {
+  max-width: 1000px;
+  margin: 8px auto 48px;
+}
+.checkBanner,
+.checkCards a,
+.checkPrivacy,
+.checkActions,
+.checkOptions button,
+.checkSources a,
+.checkReview li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.checkBanner {
+  background: #355943;
+  color: #fff;
+  padding: clamp(22px, 4vw, 42px);
+  border-radius: 20px;
+}
+.checkBanner > svg,
+.checkIcon,
+.checkPrivacy svg {
+  flex-shrink: 0;
+}
+.checkup h1 {
+  font-size: clamp(1.55rem, 4vw, 2.15rem);
+  line-height: 1.24;
+  margin: 0;
+  letter-spacing: -0.05em;
+}
+.checkBanner p,
+.checkCards p {
+  margin: 6px 0 0;
+}
+.checkCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+.checkCards a,
+.checkSheet {
+  background: #fffefa;
+  border: 1px solid #c2cdbf;
+  border-radius: 18px;
+  padding: 24px;
+}
+.checkCards a:hover {
+  border-color: #446f54;
+}
+.checkCards h2 {
+  font-size: 1.17rem;
+}
+.checkCards a > svg:last-child {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.checkIcon {
+  color: #426854;
+  width: 34px;
+  height: 34px;
+}
+.checkPrivacy {
+  border-radius: 12px;
+  background: #e8f0e4;
+  padding: 16px;
+}
+.checkSheet {
+  max-width: 820px;
+  padding: clamp(16px, 4vw, 42px);
+}
+.checkSheet h1 {
+  margin-bottom: 1em;
+}
+.checkSheet h2 {
+  display: block;
+  margin: 1em 0 0.65em;
+}
+.checkSheet h3 {
+  font-size: 1.1rem;
+  margin: 1em 0 0.35em;
+}
+.checkSheet h2:focus {
+  outline: none;
+}
+.checkSheet button,
+.checkEnd a,
+.checkSources a {
+  min-height: 56px;
+  padding: 10px 16px;
+}
+.checkCount {
+  color: #446f54;
+  font-weight: 650;
+}
+.checkOptions {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+.checkOptions button {
+  justify-content: center;
+  min-height: 62px;
+  font-weight: 650;
+}
+.checkOptions button[aria-pressed="true"] {
+  background: #365c44;
+  border-color: #365c44;
+  color: white;
+}
+.checkActions {
+  flex-wrap: wrap;
+}
+.checkEnd {
+  border-top: 1px solid #d2daca;
+  margin-top: 24px;
+}
+.checkEnd a,
+.checkSources a {
+  display: inline-flex;
+  align-items: center;
+  color: #365e44;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.checkReview {
+  list-style: none;
+  padding: 0;
+}
+.checkReview li {
+  justify-content: space-between;
+  border-bottom: 1px solid #d8dfd3;
+  padding: 14px 0;
+}
+.checkReview span {
+  display: block;
+  color: #405e49;
+}
+.checkReview button {
+  flex-shrink: 0;
+}
+.checkSources {
+  margin-top: 24px;
+}
+.checkSources section {
+  padding: 2px 16px 10px;
+  border-left: 4px solid #78977f;
+  margin: 20px 0;
+  background: #f5f7f1;
+}
+.checkSources a {
+  padding-left: 0;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.checkExternal {
+  font-size: 0.8rem;
+}
+.checkSheet li p {
+  margin: 4px 0 14px;
+}
+@media (max-width: 720px) {
+  .checkCards {
+    grid-template-columns: 1fr;
+  }
+  .checkCards a {
+    padding: 18px;
+  }
+  .checkReview li {
+    align-items: flex-start;
+  }
+  .checkPrivacy {
+    align-items: flex-start;
+  }
+  .checkBanner {
+    align-items: flex-start;
+  }
+}
